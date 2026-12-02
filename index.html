@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>BIKE MESSENGER — G0252</title>
+  <link rel="icon" type="image/svg+xml" href="assets/bike-icon.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- ==================== 1. MAIN MENU ==================== -->
+    <section id="screen-menu" class="screen active" aria-label="Main Menu">
+      <div class="menu-bg-grid"></div>
+      <div class="menu-card">
+        <div class="badge-row">
+          <span class="game-id-badge">G0252</span>
+          <span class="difficulty-badge">DIFFICULTY: HARD</span>
+          <button id="btn-mute-menu" class="icon-btn sound-toggle" type="button" title="Toggle Sound" aria-label="Toggle Sound">
+            <span class="sound-icon">🔊</span>
+          </button>
+        </div>
+
+        <div class="title-block">
+          <img class="logo-bike-svg" src="assets/bike-icon.svg" alt="Bike Messenger Emblem" />
+          <h1 class="game-title">BIKE <span>MESSENGER</span></h1>
+          <p class="game-subtitle">4-District Urban Courier Racing Challenge</p>
+        </div>
+
+        <div class="best-score-banner">
+          <span>🏆 BEST TOTAL SCORE</span>
+          <strong id="menu-best-score">0</strong>
+        </div>
+
+        <nav class="menu-actions" aria-label="Main Navigation">
+          <button id="btn-play" class="btn btn-primary btn-lg" type="button">▶ PLAY</button>
+          <button id="btn-level-select" class="btn btn-secondary" type="button">🗺 LEVEL SELECTION</button>
+          <div class="menu-sub-row">
+            <button id="btn-instructions" class="btn btn-outline" type="button">📖 INSTRUCTIONS</button>
+            <button id="btn-credits" class="btn btn-outline" type="button">★ CREDITS</button>
+          </div>
+        </nav>
+
+        <div class="quick-controls-strip">
+          <span><kbd>W</kbd>/<kbd>↑</kbd> Accelerate</span>
+          <span><kbd>S</kbd>/<kbd>↓</kbd> Brake</span>
+          <span><kbd>A</kbd><kbd>D</kbd> Steer</span>
+          <span><kbd>Shift</kbd> Boost</span>
+          <span><kbd>Space</kbd> E-Brake</span>
+          <span><kbd>E</kbd> Pickup/Deliver/Switch</span>
+          <span><kbd>R</kbd> Restart</span>
+          <span><kbd>Esc</kbd> Pause</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. LEVEL SELECTION (4 LEVELS) ==================== -->
+    <section id="screen-levels" class="screen" aria-label="Level Selection">
+      <div class="panel-card level-select-card">
+        <div class="panel-header">
+          <button id="btn-levels-back" class="btn btn-outline btn-sm" type="button">← BACK</button>
+          <h2>SELECT DISTRICT ROUTE</h2>
+          <div class="spacer"></div>
+        </div>
+
+        <div class="levels-grid four-levels">
+          <!-- Level 1 -->
+          <article class="level-card" data-level="1">
+            <div class="level-card-top">
+              <span class="level-tag">LEVEL 01 • EASY</span>
+              <span id="l1-lock-badge" class="status-pill unlocked">UNLOCKED</span>
+            </div>
+            <h3>City Delivery Training</h3>
+            <p class="level-desc">
+              Small neighborhood grid. Learn acceleration, steering, braking, and delivery verification with a guided tutorial.
+            </p>
+            <ul class="level-highlights">
+              <li>📦 2 Deliveries • ⏱ 120s Timer</li>
+              <li>🚧 Basic Road Obstacles</li>
+            </ul>
+            <div class="level-card-footer">
+              <div class="level-best">Best: <strong id="l1-best-score">0</strong></div>
+              <button class="btn btn-primary btn-sm btn-play-level" data-level="1" type="button">PLAY L1</button>
+            </div>
+          </article>
+
+          <!-- Level 2 -->
+          <article class="level-card" data-level="2">
+            <div class="level-card-top">
+              <span class="level-tag tag-med">LEVEL 02 • MEDIUM</span>
+              <span id="l2-lock-badge" class="status-pill locked">🔒 LOCKED</span>
+            </div>
+            <h3>Traffic Rush</h3>
+            <p class="level-desc">
+              Busy urban shopping district with moving cars, pedestrians, traffic lights, switches, barriers, and energy limits.
+            </p>
+            <ul class="level-highlights">
+              <li>📦 3 Deliveries • ⏱ 105s Timer</li>
+              <li>🎛 Switches &amp; Alternative Routes</li>
+            </ul>
+            <div class="level-card-footer">
+              <div class="level-best">Best: <strong id="l2-best-score">0</strong></div>
+              <button class="btn btn-secondary btn-sm btn-play-level" data-level="2" type="button">PLAY L2</button>
+            </div>
+          </article>
+
+          <!-- Level 3 -->
+          <article class="level-card" data-level="3">
+            <div class="level-card-top">
+              <span class="level-tag tag-hard">LEVEL 03 • HARD</span>
+              <span id="l3-lock-badge" class="status-pill locked">🔒 LOCKED</span>
+            </div>
+            <h3>Urban Route Challenge</h3>
+            <p class="level-desc">
+              Crowded metropolitan grid with narrow alleys, construction closures, limited boost, and ordered priority deliveries.
+            </p>
+            <ul class="level-highlights">
+              <li>📦 4 Ordered Deliveries • ⏱ 95s</li>
+              <li>🚧 Road Closures &amp; Heavy Traffic</li>
+            </ul>
+            <div class="level-card-footer">
+              <div class="level-best">Best: <strong id="l3-best-score">0</strong></div>
+              <button class="btn btn-accent btn-sm btn-play-level" data-level="3" type="button">PLAY L3</button>
+            </div>
+          </article>
+
+          <!-- Level 4 -->
+          <article class="level-card level-card-vhard" data-level="4">
+            <div class="level-card-top">
+              <span class="level-tag tag-vhard">LEVEL 04 • VERY HARD</span>
+              <span id="l4-lock-badge" class="status-pill locked">🔒 LOCKED</span>
+            </div>
+            <h3>Ultimate Messenger Challenge</h3>
+            <p class="level-desc">
+              Congested megacity network with 5 core + 1 bonus delivery, moving hazards, changing signals, switches, and strict limits.
+            </p>
+            <ul class="level-highlights">
+              <li>📦 5 Core + ★1 Bonus • ⏱ 100s</li>
+              <li>⚡ Strict Energy, Boost &amp; Hazards</li>
+            </ul>
+            <div class="level-card-footer">
+              <div class="level-best">Best: <strong id="l4-best-score">0</strong></div>
+              <button class="btn btn-danger btn-sm btn-play-level" data-level="4" type="button">PLAY L4</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== INSTRUCTIONS MODAL ==================== -->
+    <section id="screen-instructions" class="screen modal-screen" aria-label="Instructions">
+      <div class="panel-card info-card">
+        <div class="panel-header">
+          <h2>COURIER BRIEFING</h2>
+          <button id="btn-instructions-close" class="btn btn-outline btn-sm" type="button">✕ CLOSE</button>
+        </div>
+        <div class="info-grid">
+          <div class="info-box">
+            <h3>🎮 Keyboard &amp; Mouse Controls</h3>
+            <ul class="key-list">
+              <li><kbd>W</kbd> / <kbd>↑</kbd> — Accelerate forward</li>
+              <li><kbd>S</kbd> / <kbd>↓</kbd> — Brake / slow reverse</li>
+              <li><kbd>A</kbd> / <kbd>←</kbd> &amp; <kbd>D</kbd> / <kbd>→</kbd> — Steer Left &amp; Right</li>
+              <li><kbd>Space</kbd> — Emergency Brake (instant skid stop)</li>
+              <li><kbd>Shift</kbd> — Temporary Speed Boost (uses Energy &amp; Boost)</li>
+              <li><kbd>E</kbd> — Pick up, Deliver package, or Toggle Switches</li>
+              <li><kbd>R</kbd> — Quick Restart • <kbd>Esc</kbd> — Pause</li>
+              <li>🖱 <strong>Click markers</strong> on the map to inspect pickup/destination details!</li>
+            </ul>
+          </div>
+          <div class="info-box">
+            <h3>📦 Objectives &amp; Survival Rules</h3>
+            <ul class="key-list">
+              <li><strong>Deliveries:</strong> Match each package ID &amp; color to its exact destination. Wrong dropoffs cost points!</li>
+              <li><strong>Level 3 Priority Order:</strong> Deliver packages in sequence (1 → 2 → 3 → 4).</li>
+              <li><strong>Level 2 &amp; 4 Switches:</strong> Press <kbd>E</kbd> near glowing control boxes to shift barriers &amp; traffic lights.</li>
+              <li><strong>Energy &amp; Boost:</strong> Hit green ⚡ Recharge Pads to restore stamina. Running out of energy ends the run!</li>
+              <li><strong>Traffic Integrity:</strong> Avoid crashing into cars, pedestrians, and moving hazards (too many hits breaks your bike!).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CREDITS MODAL ==================== -->
+    <section id="screen-credits" class="screen modal-screen" aria-label="Credits">
+      <div class="panel-card info-card credits-card">
+        <div class="panel-header">
+          <h2>CREDITS</h2>
+          <button id="btn-credits-close" class="btn btn-outline btn-sm" type="button">✕ CLOSE</button>
+        </div>
+        <div class="credits-content">
+          <img class="logo-bike-svg" src="assets/bike-icon.svg" alt="Bike Messenger Emblem" />
+          <h3>BIKE MESSENGER — G0252</h3>
+          <p>4-Level Top-Down Urban Courier Racing Game</p>
+          <div class="credits-rows">
+            <div><span>Engine &amp; Physics</span><strong>HTML5 Canvas 2D &amp; Vanilla JS</strong></div>
+            <div><span>Interface</span><strong>Responsive CSS3 Arcade HUD</strong></div>
+            <div><span>Sound FX</span><strong>Web Audio API Procedural Synth</strong></div>
+            <div><span>Progression</span><strong>localStorage Unlocks &amp; Scores</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. GAMEPLAY SCREEN ==================== -->
+    <section id="screen-game" class="screen game-screen" aria-label="Gameplay Screen">
+      <header class="game-hud" aria-label="Game HUD">
+        <div class="hud-group">
+          <div class="hud-label">LEVEL</div>
+          <div class="hud-value" id="hud-level">1 / 4</div>
+        </div>
+
+        <div class="hud-group">
+          <div class="hud-label">SCORE</div>
+          <div class="hud-value accent-cyan" id="hud-score">0</div>
+        </div>
+
+        <div class="hud-group">
+          <div class="hud-label">EFF. BONUS</div>
+          <div class="hud-value accent-amber" id="hud-efficiency">+0</div>
+        </div>
+
+        <div class="hud-group">
+          <div class="hud-label">TIME LEFT</div>
+          <div class="hud-value" id="hud-timer">02:00</div>
+        </div>
+
+        <div class="hud-group">
+          <div class="hud-label">AVAIL / HELD / DELIV</div>
+          <div class="hud-value-row">
+            <span title="Available">📍<strong id="hud-available">2</strong></span>
+            <span class="sep">/</span>
+            <span title="Collected">🎒<strong id="hud-collected">0</strong></span>
+            <span class="sep">/</span>
+            <span title="Delivered">📦<strong id="hud-delivered">0/2</strong></span>
+          </div>
+        </div>
+
+        <div class="hud-group">
+          <div class="hud-label">SPEED / HITS</div>
+          <div class="hud-value-row">
+            <strong class="accent-orange" id="hud-speed">0 km/h</strong>
+            <span class="sep">|</span>
+            <span title="Traffic Collisions">💥<strong id="hud-hits">0/5</strong></span>
+          </div>
+        </div>
+
+        <div class="hud-group hud-bar-group">
+          <div class="hud-label">ENERGY <span id="hud-energy-pct">100%</span></div>
+          <div class="energy-bar-track">
+            <div id="hud-energy-fill" class="energy-bar-fill"></div>
+          </div>
+        </div>
+
+        <div class="hud-group hud-bar-group">
+          <div class="hud-label">PROGRESS <span id="hud-progress-pct">0%</span></div>
+          <div class="progress-bar-track">
+            <div id="hud-progress-fill" class="progress-bar-fill"></div>
+          </div>
+        </div>
+
+        <div class="hud-group hud-dest">
+          <div class="hud-label">CURRENT DESTINATION</div>
+          <div class="hud-dest-pill" id="hud-destination">Collect a package</div>
+        </div>
+
+        <div class="hud-controls">
+          <button id="btn-mute-hud" class="icon-btn sound-toggle" type="button" title="Mute/Unmute Sound" aria-label="Toggle Sound">
+            <span class="sound-icon">🔊</span>
+          </button>
+          <button id="btn-restart-hud" class="icon-btn" type="button" title="Restart Level (R)" aria-label="Restart Level">↻</button>
+          <button id="btn-pause" class="icon-btn" type="button" title="Pause (Esc)" aria-label="Pause Game">⏸</button>
+        </div>
+      </header>
+
+      <main class="canvas-stage">
+        <canvas id="game-canvas" width="1280" height="720"></canvas>
+
+        <!-- Tutorial Banner (Level 1) -->
+        <div id="tutorial-banner" class="tutorial-banner hidden" role="status">
+          <span class="tut-badge">TRAINING</span>
+          <span id="tutorial-text">Press W / Up Arrow to accelerate, A / D to steer!</span>
+        </div>
+
+        <!-- Clickable Marker Inspector Popup -->
+        <div id="marker-tooltip" class="marker-tooltip hidden" role="dialog" aria-live="polite">
+          <div class="tooltip-head">
+            <strong id="tooltip-title">PKG-A</strong>
+            <button id="btn-tooltip-close" type="button" aria-label="Close marker details">✕</button>
+          </div>
+          <div id="tooltip-body" class="tooltip-body"></div>
+        </div>
+
+        <!-- Dynamic Context Action Prompt -->
+        <div id="action-prompt" class="action-prompt hidden">
+          Press <kbd>E</kbd> to interact
+        </div>
+
+        <!-- Mobile On-Screen Controls -->
+        <div id="mobile-controls" class="mobile-controls" aria-label="Mobile Controls">
+          <div class="steer-pad">
+            <button class="pad-btn" data-control="left" type="button" aria-label="Turn Left">◀</button>
+            <button class="pad-btn" data-control="right" type="button" aria-label="Turn Right">▶</button>
+          </div>
+          <div class="pedal-pad">
+            <button class="act-btn act-boost" data-control="boost" type="button">⚡ BOOST</button>
+            <button class="act-btn act-interact" id="m-btn-action" type="button">📦 E / ACT</button>
+            <button class="act-btn act-ebrake" data-control="ebrake" type="button">🛑 E-BRAKE</button>
+            <div class="pedal-row">
+              <button class="pad-btn pedal-btn" data-control="brake" type="button" aria-label="Brake">▼ BRK</button>
+              <button class="pad-btn pedal-btn pedal-gas" data-control="accel" type="button" aria-label="Accelerate">▲ GAS</button>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <footer class="hud-footer">
+        <div id="hud-cargo-tray" class="cargo-tray">
+          <span class="cargo-label">CARGO BAG:</span>
+          <span class="cargo-empty">Empty — Ride to a glowing pickup marker</span>
+        </div>
+        <div class="hud-boost-box">
+          <span>BOOST:</span>
+          <strong id="hud-boost-val">UNLIMITED</strong>
+        </div>
+      </footer>
+    </section>
+
+    <!-- ==================== 4. PAUSE SCREEN ==================== -->
+    <section id="screen-pause" class="screen overlay-screen" aria-label="Pause Screen">
+      <div class="overlay-card">
+        <div class="overlay-icon">⏸</div>
+        <h2>GAME PAUSED</h2>
+        <p id="pause-level-label">Level 1 — City Delivery Training</p>
+        <div class="overlay-actions">
+          <button id="btn-resume" class="btn btn-primary" type="button">▶ RESUME</button>
+          <button id="btn-restart-pause" class="btn btn-secondary" type="button">↻ RESTART LEVEL</button>
+          <button id="btn-menu-pause" class="btn btn-outline" type="button">🏠 MAIN MENU</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. LEVEL COMPLETE SCREEN ==================== -->
+    <section id="screen-level-complete" class="screen overlay-screen" aria-label="Level Complete Screen">
+      <div class="overlay-card result-card">
+        <div class="overlay-icon success">🏁</div>
+        <h2>DELIVERIES COMPLETE!</h2>
+        <p id="complete-subtitle">District Cleared — Next Route Unlocked!</p>
+
+        <div class="stats-grid">
+          <div class="stat-item"><span>Final Score</span><strong id="lc-score">0</strong></div>
+          <div class="stat-item"><span>Time Remaining</span><strong id="lc-time">0s</strong></div>
+          <div class="stat-item"><span>Deliveries</span><strong id="lc-deliveries">0 / 0</strong></div>
+          <div class="stat-item"><span>Route Efficiency Bonus</span><strong id="lc-efficiency">+0</strong></div>
+          <div class="stat-item"><span>Time Bonus</span><strong id="lc-time-bonus">+0</strong></div>
+          <div class="stat-item"><span>Level Best Score</span><strong id="lc-best">0</strong></div>
+        </div>
+
+        <div class="overlay-actions">
+          <button id="btn-next-level" class="btn btn-primary" type="button">NEXT LEVEL ▶</button>
+          <button id="btn-replay-level" class="btn btn-secondary" type="button">↻ REPLAY LEVEL</button>
+          <button id="btn-menu-complete" class="btn btn-outline" type="button">🏠 MAIN MENU</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. GAME OVER SCREEN ==================== -->
+    <section id="screen-gameover" class="screen overlay-screen" aria-label="Game Over Screen">
+      <div class="overlay-card result-card gameover-card">
+        <div class="overlay-icon danger" id="go-icon">⏱</div>
+        <h2 id="go-title">DELIVERY FAILED</h2>
+        <p id="go-reason">The delivery deadline expired before all packages arrived.</p>
+
+        <div class="stats-grid">
+          <div class="stat-item"><span>Final Score</span><strong id="go-score">0</strong></div>
+          <div class="stat-item"><span>Packages Delivered</span><strong id="go-deliveries">0 / 0</strong></div>
+          <div class="stat-item"><span>Level Best</span><strong id="go-best">0</strong></div>
+          <div class="stat-item"><span>Collisions</span><strong id="go-hits">0</strong></div>
+        </div>
+
+        <div class="overlay-actions">
+          <button id="btn-retry" class="btn btn-primary" type="button">↻ RETRY LEVEL</button>
+          <button id="btn-levels-go" class="btn btn-secondary" type="button">🗺 LEVEL SELECTION</button>
+          <button id="btn-menu-go" class="btn btn-outline" type="button">🏠 MAIN MENU</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. FINAL VICTORY SCREEN ==================== -->
+    <section id="screen-game-won" class="screen overlay-screen" aria-label="Final Victory Screen">
+      <div class="overlay-card result-card won-card">
+        <div class="overlay-icon trophy">🏆</div>
+        <h2>ULTIMATE COURIER VICTORY!</h2>
+        <p id="gw-summary">All 4 city districts conquered! You are the fastest bike messenger in town.</p>
+
+        <div class="stats-grid">
+          <div class="stat-item"><span>Level 4 Score</span><strong id="gw-l4-score">0</strong></div>
+          <div class="stat-item"><span>Total Campaign Score</span><strong id="gw-total-score">0</strong></div>
+          <div class="stat-item"><span>Overall Rating</span><strong id="gw-rating">S-RANK</strong></div>
+          <div class="stat-item"><span>Time Remaining</span><strong id="gw-time">0s</strong></div>
+          <div class="stat-item"><span>Efficiency Bonus</span><strong id="gw-efficiency">+0</strong></div>
+          <div class="stat-item"><span>Best Total Score</span><strong id="gw-best">0</strong></div>
+        </div>
+
+        <div class="overlay-actions">
+          <button id="btn-play-again" class="btn btn-primary" type="button">↻ PLAY FROM LEVEL 1</button>
+          <button id="btn-levels-won" class="btn btn-secondary" type="button">🗺 LEVEL SELECTION</button>
+          <button id="btn-menu-won" class="btn btn-outline" type="button">🏠 MAIN MENU</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
